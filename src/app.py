@@ -1,4 +1,5 @@
 """Ask questions about the documents in docs/ from the command line."""
+
 from pathlib import Path
 
 from models import embed, llm, load_docs

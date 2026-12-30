@@ -1,4 +1,5 @@
 """Tests for the model wrappers and the command line app. No real model runs."""
+
 import sys
 from pathlib import Path
 from types import SimpleNamespace
