@@ -1,0 +1,7 @@
+A critical section is code that accesses shared data. A race condition occurs when the result depends on the order in which threads run. A mutex lock allows only one thread into the critical section. A semaphore is an integer changed by the atomic operations wait and signal.
+
+A correct solution to the critical section problem needs three properties. Mutual exclusion means only one process is inside at a time. Progress means the choice of who enters next cannot be postponed forever. Bounded waiting limits how many times others may enter before a waiting process does.
+
+A binary semaphore takes only the values 0 and 1, while a counting semaphore can take any non-negative value and is used to control a resource with several instances. A spinlock keeps testing the lock in a loop, which wastes CPU time but avoids a context switch when the wait is short.
+
+In the producer consumer problem, a producer puts items in a bounded buffer and a consumer removes them. The producer must wait when the buffer is full and the consumer must wait when it is empty. A monitor is a language construct that protects shared data and lets threads wait on condition variables.

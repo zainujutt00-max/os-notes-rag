@@ -1,0 +1,7 @@
+Virtual memory lets a process run without being fully loaded into RAM. Demand paging loads a page only when it is needed, and a missing page causes a page fault. Page replacement algorithms include FIFO, LRU and Optimal. Thrashing happens when the system spends more time swapping pages than executing.
+
+When a page fault occurs, the operating system finds the page on disk, chooses a free frame, reads the page into it, updates the page table and restarts the instruction. If no frame is free, a victim page is replaced. A dirty bit shows whether the victim was changed and must be written back to disk.
+
+FIFO replaces the page that has been in memory longest. It can suffer from Belady's anomaly, where adding more frames causes more page faults. LRU replaces the page not used for the longest time. Optimal replaces the page that will not be needed for the longest time, so it is only used for comparison.
+
+The working set is the set of pages a process has used recently. Giving each process enough frames for its working set prevents thrashing. Copy-on-write lets a parent and child share pages until one of them writes to a page.

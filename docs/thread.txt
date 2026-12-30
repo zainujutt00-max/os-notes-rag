@@ -1,0 +1,7 @@
+A thread is the smallest unit of CPU execution inside a process. Threads of the same process share code, data and open files, but each thread has its own program counter, registers and stack. Creating a thread is cheaper than creating a process. A crash in one thread can bring down the whole process.
+
+User level threads are managed by a library without the kernel knowing about them. They are fast to switch, but one blocking call can stop the whole process. Kernel level threads are scheduled by the operating system and can run on several cores at once.
+
+Three models connect user threads to kernel threads. Many-to-one maps all user threads to one kernel thread. One-to-one gives each user thread its own kernel thread. Many-to-many shares a smaller set of kernel threads among many user threads.
+
+A thread pool creates a number of threads at startup and keeps them waiting for work. This avoids the cost of creating a thread for each request and puts a limit on how many run together.
