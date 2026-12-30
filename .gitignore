@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Coverage output (CI uploads it as an artifact instead)
+.coverage
+coverage.xml
+
+# Local settings and secrets must never be committed
+.env
+.claude/
