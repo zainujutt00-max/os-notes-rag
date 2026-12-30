@@ -61,8 +61,8 @@ corrected its own output after the check that is named.
   `ValueError`, so the client gets no reply. A test request confirmed it.
 - **Wrong or missing:** the same AI had written this bug, and its tests and CI passed.
   A review by the author of the code is weaker than one by another person.
-- **Changed:** nothing yet. The bug stays in the open pull request so that the classmate
-  reviews the same code. It must be fixed before merging.
+- **Changed:** the bug was left in place until the classmate had reviewed the same code.
+  Then a bad `k` was made to return status 400, with four test cases (commit `eb5603f`).
 
 ## 7. The AI-written workflow in the assignment - rejected
 
