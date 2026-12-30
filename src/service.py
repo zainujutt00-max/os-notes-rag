@@ -12,7 +12,9 @@ from rag import answer, build_index
 
 DOCS = Path(__file__).parent.parent / "docs"
 VERSION = os.environ.get("APP_VERSION", "dev")
-CHUNK_SIZE, CHUNK_OVERLAP = 1200, 0  # longer than any note, so no sentence is cut
+# The default is longer than any note, so no sentence is cut
+CHUNK_SIZE = int(os.environ.get("CHUNK_SIZE", "1200"))
+CHUNK_OVERLAP = int(os.environ.get("CHUNK_OVERLAP", "0"))
 MIN_SCORE = 0.1
 
 
