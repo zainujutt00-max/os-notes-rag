@@ -52,7 +52,7 @@ def retrieve(query, index, embed, k=3, min_score=0.3) -> list[Hit]:
     hits = [
         Hit(item["text"], item["source"], cosine(query_vector, item["vector"])) for item in index
     ]
-    good = (hit for hit in hits if hit.score > min_score)
+    good = (hit for hit in hits if hit.score >= min_score)
     # nlargest() is stable like sorted(), so ties keep document order
     return heapq.nlargest(k, good, key=lambda hit: hit.score)
 
