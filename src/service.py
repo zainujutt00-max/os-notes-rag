@@ -15,7 +15,7 @@ VERSION = os.environ.get("APP_VERSION", "dev")
 # The default is longer than any note, so no sentence is cut
 CHUNK_SIZE = int(os.environ.get("CHUNK_SIZE", "1200"))
 CHUNK_OVERLAP = int(os.environ.get("CHUNK_OVERLAP", "0"))
-MIN_SCORE = 0.3
+MIN_SCORE = 0.1
 
 
 @cache

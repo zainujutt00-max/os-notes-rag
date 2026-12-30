@@ -46,3 +46,9 @@ def test_unknown_path_is_not_found(base_url):
     with pytest.raises(HTTPError) as error:
         urlopen(f"{base_url}/nothing")
     assert error.value.code == 404
+
+
+def test_weak_but_correct_match_is_still_answered():
+    # This failed when MIN_SCORE was 0.3, and no other test noticed
+    _, body = service.respond("/ask?q=What+information+is+stored+in+a+PCB%3F")
+    assert "Process Control Block" in body["answer"]
