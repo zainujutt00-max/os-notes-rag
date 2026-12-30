@@ -27,6 +27,9 @@ No model, network or API key is needed.
     curl "http://localhost:8000/health"
     curl "http://localhost:8000/ask?q=What+information+is+stored+in+a+PCB%3F"
 
+Add `&k=1` to answer from the single best matching note. `k` is the number of
+chunks that are used to build the answer. The default is 3.
+
 The service needs no installed packages. It uses the simple models in
 `src/offline.py`, so its answers are sentences copied from the notes.
 
