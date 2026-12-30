@@ -1,0 +1,6 @@
+# Everything the tests and CI need. sentence-transformers is not here on
+# purpose: the tests replace it, and it would add about 2 GB to each CI run.
+requests==2.34.2
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.8
