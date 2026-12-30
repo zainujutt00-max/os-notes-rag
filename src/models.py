@@ -2,6 +2,7 @@
 
 The heavy import is inside get_model(), so tests can run without it.
 """
+
 from functools import cache
 from pathlib import Path
 

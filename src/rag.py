@@ -1,4 +1,5 @@
 """Small RAG pipeline. embed and llm are always passed in."""
+
 import math
 from dataclasses import dataclass
 
@@ -22,7 +23,7 @@ def chunk_text(text: str, size: int, overlap: int) -> list[str]:
     chunks = []
     start = 0
     while start < len(text):
-        chunks.append(text[start:start + size])
+        chunks.append(text[start : start + size])
         if start + size >= len(text):
             break
         start += size - overlap
@@ -48,8 +49,7 @@ def build_index(documents: dict, embed, size: int, overlap: int) -> list[dict]:
 def retrieve(query, index, embed, k=3, min_score=0.3) -> list[Hit]:
     query_vector = embed(query)
     hits = [
-        Hit(item["text"], item["source"], cosine(query_vector, item["vector"]))
-        for item in index
+        Hit(item["text"], item["source"], cosine(query_vector, item["vector"])) for item in index
     ]
     good = [hit for hit in hits if hit.score >= min_score]
     # sorted() is stable, so ties keep document order
