@@ -35,9 +35,13 @@ def respond(url):
     question = query.get("q", [""])[0].strip()
     if not question:
         return 400, {"error": "q must not be empty"}
-    k = int(query.get("k", ["3"])[0])
+    # k is how many of the best matching chunks are used, not a number of questions
+    try:
+        k = int(query.get("k", ["3"])[0])
+    except ValueError:
+        k = 0
     if k < 1:
-        return 400, {"error": "k must be at least 1"}
+        return 400, {"error": "k must be a whole number of at least 1"}
     result = answer(question, get_index(), embed, llm, k=k, min_score=MIN_SCORE)
     return 200, {"answer": result.text, "sources": result.sources}
 

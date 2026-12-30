@@ -60,5 +60,6 @@ def test_k_limits_the_number_of_sources():
     assert service.respond(path + "&k=1")[1]["sources"] == ["thread.txt"]
 
 
-def test_k_below_one_is_a_bad_request():
-    assert service.respond("/ask?q=thread&k=0")[0] == 400
+@pytest.mark.parametrize("k", ["0", "-1", "abc", "1.5"])
+def test_bad_k_is_a_bad_request(k):
+    assert service.respond(f"/ask?q=thread&k={k}")[0] == 400
