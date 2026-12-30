@@ -1,0 +1,48 @@
+import json
+import threading
+from http.server import ThreadingHTTPServer
+from urllib.error import HTTPError
+from urllib.request import urlopen
+
+import pytest
+
+import service
+
+
+@pytest.fixture
+def base_url():
+    server = ThreadingHTTPServer(("127.0.0.1", 0), service.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{server.server_port}"
+    server.shutdown()
+    server.server_close()
+
+
+def test_health_reports_the_version(base_url, monkeypatch):
+    monkeypatch.setattr(service, "VERSION", "abc123")
+    with urlopen(f"{base_url}/health") as reply:
+        assert reply.headers["Content-Type"] == "application/json"
+        assert json.load(reply) == {"status": "ok", "version": "abc123"}
+
+
+def test_ask_gives_the_known_answer(base_url):
+    with urlopen(f"{base_url}/ask?q=What+do+threads+of+the+same+process+share%3F") as reply:
+        body = json.load(reply)
+    assert body["answer"].startswith("Threads of the same process share code, data and open files")
+    assert body["sources"][0] == "thread.txt"
+
+
+def test_question_outside_the_notes_is_not_answered():
+    status, body = service.respond("/ask?q=What+is+the+capital+of+Canada%3F")
+    assert (status, body) == (200, {"answer": "I don't know", "sources": []})
+
+
+@pytest.mark.parametrize("path", ["/ask", "/ask?q=", "/ask?q=%20"])
+def test_empty_question_is_a_bad_request(path):
+    assert service.respond(path)[0] == 400
+
+
+def test_unknown_path_is_not_found(base_url):
+    with pytest.raises(HTTPError) as error:
+        urlopen(f"{base_url}/nothing")
+    assert error.value.code == 404
