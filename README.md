@@ -20,3 +20,12 @@ Python 3.12 or newer. Install [Ollama](https://ollama.com), then:
     pytest --cov
 
 No model, network or API key is needed.
+
+## Run the HTTP service
+
+    python src/service.py
+    curl "http://localhost:8000/health"
+    curl "http://localhost:8000/ask?q=What+information+is+stored+in+a+PCB%3F"
+
+The service needs no installed packages. It uses the simple models in
+`src/offline.py`, so its answers are sentences copied from the notes.
