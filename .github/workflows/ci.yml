@@ -29,7 +29,8 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-dev.txt
       - name: Install dependencies
-        run: pip install --require-hashes --only-binary :all: -r requirements-dev.txt
+        run: |
+          pip install --require-hashes --only-binary :all: -r requirements-dev.txt
       - name: Check code style
         run: |
           ruff check .
