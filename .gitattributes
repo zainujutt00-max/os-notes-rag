@@ -1,0 +1,4 @@
+# Git took the PDF for text and changed its line endings on Windows
+*.pdf binary
+# bash in the Linux container jobs needs LF
+*.sh text eol=lf
