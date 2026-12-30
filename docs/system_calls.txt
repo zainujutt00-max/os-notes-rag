@@ -1,0 +1,7 @@
+A system call is how a user program asks the kernel for a service. The CPU switches from user mode to kernel mode through a trap. In Unix, fork creates a new child process, exec replaces the program of a process, wait makes a parent wait for its child and exit ends a process.
+
+Programs normally do not make system calls directly. They call a library function such as printf, which then uses the write system call. The number of the system call is placed in a register, and the kernel uses it as an index into a table of handlers.
+
+System calls are grouped by purpose: process control, file management, device management, information maintenance and communication. Opening a file returns a small integer called a file descriptor, which is used in later read, write and close calls.
+
+After fork, both parent and child continue from the same point. The call returns 0 in the child and the process ID of the child in the parent. A negative value means that the child could not be created.

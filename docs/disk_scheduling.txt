@@ -1,0 +1,7 @@
+Disk scheduling orders read and write requests to reduce head movement. FCFS serves requests in arrival order. SSTF picks the request closest to the head and may starve far requests. SCAN moves the head in one direction and then reverses, like an elevator. C-SCAN serves requests in one direction only.
+
+The time to serve a disk request has three parts. Seek time is the time to move the head to the right cylinder. Rotational latency is the time for the wanted sector to turn under the head. Transfer time is the time to read or write the data.
+
+LOOK is a version of SCAN in which the head goes only as far as the last request before turning back, instead of going to the end of the disk. C-LOOK does the same for C-SCAN. C-SCAN gives a more uniform waiting time than SCAN.
+
+Solid state drives have no moving head, so seek time does not matter and simple first come first served order is often enough. Flash cells wear out after many writes, so the controller uses wear levelling to spread writes evenly.

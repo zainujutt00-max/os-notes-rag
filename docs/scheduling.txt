@@ -1,0 +1,7 @@
+CPU scheduling decides which ready process runs next. First Come First Served runs processes in arrival order and can cause the convoy effect. Shortest Job First gives the minimum average waiting time. Round Robin gives each process a fixed time quantum and then preempts it. Priority scheduling can cause starvation, which is solved by aging.
+
+A scheduler is judged by several measures. Turnaround time is the time from submission to completion. Waiting time is the total time spent in the ready queue. Response time is the time from submission to the first response. Throughput is the number of processes completed per unit of time.
+
+The size of the time quantum matters in Round Robin. If it is very large, the algorithm behaves like First Come First Served. If it is very small, the CPU spends too much time on context switches.
+
+A multilevel feedback queue has several queues with different priorities. A process that uses too much CPU time moves to a lower queue, while a process that has waited too long can move up. Short interactive jobs therefore get quick service.

@@ -1,0 +1,7 @@
+A deadlock happens when processes wait forever for resources held by each other. Four conditions must hold together: mutual exclusion, hold and wait, no preemption and circular wait. The Banker's algorithm avoids deadlock by granting a request only if the system stays in a safe state.
+
+Deadlock prevention makes sure that at least one of the four conditions can never hold. For example, circular wait is prevented by numbering all resources and requiring every process to request them in increasing order.
+
+A resource allocation graph shows which process holds or requests which resource. If each resource has only one instance, a cycle in the graph means there is a deadlock. With several instances, a cycle means only that a deadlock is possible.
+
+A system can also let deadlock happen, detect it and then recover. Recovery is done by terminating one or more processes or by taking resources away from them. Many general purpose systems simply ignore the problem, which is called the ostrich approach.

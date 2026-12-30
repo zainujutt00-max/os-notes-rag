@@ -1,0 +1,7 @@
+A file system organizes data on storage into files and directories. In Unix, an inode stores a file's metadata such as size, owner, permissions and disk block locations, but not the file name. Files can be allocated contiguously, as a linked list, or with an index block.
+
+Contiguous allocation is fast to read but suffers from external fragmentation and makes it hard for a file to grow. Linked allocation has no external fragmentation but is slow for direct access. Indexed allocation supports direct access by keeping all block pointers in one index block.
+
+A hard link is another directory entry that points to the same inode, so the file stays until the last link is removed. A symbolic link is a small file that stores a path, and it breaks if the target is deleted.
+
+A journaling file system writes changes to a log before applying them. After a crash the system replays the log, so the file system returns to a consistent state quickly. Free space can be tracked with a bitmap that has one bit for each disk block.
