@@ -1,5 +1,6 @@
 """Small RAG pipeline. embed and llm are always passed in."""
 
+import heapq
 import math
 from dataclasses import dataclass
 
@@ -51,9 +52,9 @@ def retrieve(query, index, embed, k=3, min_score=0.3) -> list[Hit]:
     hits = [
         Hit(item["text"], item["source"], cosine(query_vector, item["vector"])) for item in index
     ]
-    good = [hit for hit in hits if hit.score >= min_score]
-    # sorted() is stable, so ties keep document order
-    return sorted(good, key=lambda hit: hit.score, reverse=True)[:k]
+    good = (hit for hit in hits if hit.score >= min_score)
+    # nlargest() is stable like sorted(), so ties keep document order
+    return heapq.nlargest(k, good, key=lambda hit: hit.score)
 
 
 def build_prompt(question: str, hits: list[Hit]) -> str:
