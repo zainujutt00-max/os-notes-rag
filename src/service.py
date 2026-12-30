@@ -31,10 +31,14 @@ def respond(url):
         return 200, {"status": "ok", "version": VERSION}
     if parts.path != "/ask":
         return 404, {"error": "use /health or /ask?q=your question"}
-    question = parse_qs(parts.query).get("q", [""])[0].strip()
+    query = parse_qs(parts.query)
+    question = query.get("q", [""])[0].strip()
     if not question:
         return 400, {"error": "q must not be empty"}
-    result = answer(question, get_index(), embed, llm, min_score=MIN_SCORE)
+    k = int(query.get("k", ["3"])[0])
+    if k < 1:
+        return 400, {"error": "k must be at least 1"}
+    result = answer(question, get_index(), embed, llm, k=k, min_score=MIN_SCORE)
     return 200, {"answer": result.text, "sources": result.sources}
 
 
